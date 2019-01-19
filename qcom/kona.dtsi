@@ -45,6 +45,7 @@
 		mmc1 = &sdhc_2; /* SDC2 SD card slot */
 		usb0 = &dwc0; /*usb0 child node*/
 		usb1 = &dwc1; /*usb1 child node*/
+		mhi-netdev0 = &mhi_netdev_0;
 	};
 
 	cpus {
