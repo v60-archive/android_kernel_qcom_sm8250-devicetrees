@@ -792,9 +792,10 @@ sdmsteppeauto-overlays-dtb-$(CONFIG_ARCH_SA6155) += $(SA6155_BOARDS) $(SA6155P_B
 
 dtb-y += $(sdmsteppeauto-dtb-y)
 
-KONA_BASE_DTB += kona-iot.dtb kona-iot-v2.dtb kona-iot-v2.1.dtb
+KONA_BASE_DTB += kona-iot.dtb kona-iot-v2.dtb kona-iot-v2.1.dtb kona-7230-iot-v2.1.dtb
 
 KONA_BOARDS += \
+                 kona-iot-v2.1-rb5-overlay.dtbo \
                  kona-iot-v2.1-vc-overlay.dtbo
 
 kona-dtb-$(CONFIG_ARCH_KONA) += \
