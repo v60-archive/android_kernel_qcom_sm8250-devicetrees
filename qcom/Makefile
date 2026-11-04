@@ -823,6 +823,83 @@ dtb-y += $(kona-dtb-y)
 
 dtb-$(CONFIG_ARCH_KONA) += kona-v2.1.dtb
 
+TIMELM_DTB += \
+	kona-timelm_dcm_jp_rev-0.0.dtb \
+	kona-timelm_dcm_jp_rev-1.0.dtb \
+	kona-timelm_dcm_jp_rev-a.dtb \
+	kona-timelm_dcm_jp_rev-b.dtb \
+	kona-timelm_dcm_jp_rev-b1.dtb \
+	kona-timelm_dcm_jp_rev-b2.dtb \
+	kona-timelm_dcm_jp_rev-c.dtb \
+	kona-timelm_sb_jp_rev-0.0.dtb \
+	kona-timelm_sb_jp_rev-1.0.dtb \
+	kona-timelm_sb_jp_rev-a.dtb \
+	kona-timelm_sb_jp_rev-b.dtb \
+	kona-timelm_sb_jp_rev-b1.dtb \
+	kona-timelm_sb_jp_rev-b2.dtb \
+	kona-timelm_sb_jp_rev-c.dtb \
+	kona-timelm_lao_com_rev-0.0.dtb \
+	kona-timelm_lao_com_rev-1.0.dtb \
+	kona-timelm_lao_com_rev-1.01.dtb \
+	kona-timelm_lao_com_rev-1.02.dtb \
+	kona-timelm_lao_com_rev-a.dtb \
+	kona-timelm_lao_com_rev-b.dtb \
+	kona-timelm_lao_com_rev-b1.dtb \
+	kona-timelm_lao_com_rev-b2.dtb \
+	kona-timelm_lao_com_rev-c.dtb \
+	kona-timelm_lao_com_rev-d.dtb \
+	kona-timelm_lao_com_rev-e.dtb \
+	kona-timelm_lao_ldu_rev-0.0.dtb \
+	kona-timelm_lao_ldu_rev-1.0.dtb \
+	kona-timelm_lao_ldu_rev-a.dtb \
+	kona-timelm_lao_ldu_rev-b.dtb \
+	kona-timelm_lao_ldu_rev-b1.dtb \
+	kona-timelm_lao_ldu_rev-b2.dtb \
+	kona-timelm_lao_ldu_rev-c.dtb \
+	kona-timelm_lao_ldu_rev-d.dtb \
+	kona-timelm_lao_ldu_rev-e.dtb
+
+TIMELM_DTBO += \
+	kona-timelm_dcm_jp_rev-0.0-overlay.dtbo \
+	kona-timelm_dcm_jp_rev-1.0-overlay.dtbo \
+	kona-timelm_dcm_jp_rev-a-overlay.dtbo \
+	kona-timelm_dcm_jp_rev-b-overlay.dtbo \
+	kona-timelm_dcm_jp_rev-b1-overlay.dtbo \
+	kona-timelm_dcm_jp_rev-b2-overlay.dtbo \
+	kona-timelm_dcm_jp_rev-c-overlay.dtbo \
+	kona-timelm_sb_jp_rev-0.0-overlay.dtbo \
+	kona-timelm_sb_jp_rev-1.0-overlay.dtbo \
+	kona-timelm_sb_jp_rev-a-overlay.dtbo \
+	kona-timelm_sb_jp_rev-b-overlay.dtbo \
+	kona-timelm_sb_jp_rev-b1-overlay.dtbo \
+	kona-timelm_sb_jp_rev-b2-overlay.dtbo \
+	kona-timelm_sb_jp_rev-c-overlay.dtbo \
+	kona-timelm_lao_com_rev-0.0-overlay.dtbo \
+	kona-timelm_lao_com_rev-1.0-overlay.dtbo \
+	kona-timelm_lao_com_rev-1.01-overlay.dtbo \
+	kona-timelm_lao_com_rev-1.02-overlay.dtbo \
+	kona-timelm_lao_com_rev-a-overlay.dtbo \
+	kona-timelm_lao_com_rev-b-overlay.dtbo \
+	kona-timelm_lao_com_rev-b1-overlay.dtbo \
+	kona-timelm_lao_com_rev-b2-overlay.dtbo \
+	kona-timelm_lao_com_rev-c-overlay.dtbo \
+	kona-timelm_lao_com_rev-d-overlay.dtbo \
+	kona-timelm_lao_com_rev-e-overlay.dtbo \
+	kona-timelm_lao_ldu_rev-0.0-overlay.dtbo \
+	kona-timelm_lao_ldu_rev-1.0-overlay.dtbo \
+	kona-timelm_lao_ldu_rev-a-overlay.dtbo \
+	kona-timelm_lao_ldu_rev-b-overlay.dtbo \
+	kona-timelm_lao_ldu_rev-b1-overlay.dtbo \
+	kona-timelm_lao_ldu_rev-b2-overlay.dtbo \
+	kona-timelm_lao_ldu_rev-c-overlay.dtbo \
+	kona-timelm_lao_ldu_rev-d-overlay.dtbo \
+	kona-timelm_lao_ldu_rev-e-overlay.dtbo
+
+ifneq ($(CONFIG_BUILD_ARM64_DT_OVERLAY),y)
+dtb-$(CONFIG_ARCH_KONA) += $(TIMELM_DTB)
+endif
+dtb-$(CONFIG_ARCH_KONA) += kona-timelm.dtb $(TIMELM_DTBO)
+
 always-y        := $(dtb-y)
 subdir-y        := $(dts-dirs)
 subdir-y        += audio bt camera data display dsp eSE eva fingerprint graphics mm mmrm mm-sys nfc video wlan

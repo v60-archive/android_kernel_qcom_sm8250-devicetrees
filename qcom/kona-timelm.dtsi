@@ -1,0 +1,34 @@
+// SPDX-License-Identifier: GPL-2.0-only
+
+/dts-v1/;
+
+#include <dt-bindings/gpio/gpio.h>
+#include <dt-bindings/input/input.h>
+#include <dt-bindings/interrupt-controller/irq.h>
+
+#include "kona-v2.1.dtsi"
+#include "graphics/gpu/kona-v2.1-gpu.dtsi"
+#include "display/display/kona-sde.dtsi"
+#include "display/display/kona-sde-pll.dtsi"
+#include "wlan/kona-cnss.dtsi"
+#include "kona-timelm_common.dtsi"
+#include "kona-timelm_common-pinctrl.dtsi"
+#include "kona-timelm_common-panel.dtsi"
+#include "kona-timelm_common-misc.dtsi"
+#include "kona-timelm_common-pm.dtsi"
+#include "kona-timelm_common-connectivity.dtsi"
+#include "kona-timelm_common-touch.dtsi"
+#include "kona-timelm_common-fingerprint.dtsi"
+#include "kona-timelm_common-usb.dtsi"
+#include "kona-timelm_common-storage.dtsi"
+#include "kona-timelm_common-sound.dtsi"
+#include "kona-timelm_common-sound-tfa9878.dtsi"
+#include "kona-timelm_common-sound-es9218.dtsi"
+#include "kona-timelm_common-sound-vibrator.dtsi"
+#include "camera/kona-camera-lge.dtsi"
+#include "video/kona-vidc-lge.dtsi"
+#include "video/kona-cvp-lge.dtsi"
+
+/ {
+	qcom,msm-id = <356 0x20001>;
+};

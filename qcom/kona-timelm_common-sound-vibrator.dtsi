@@ -13,35 +13,20 @@
 &qupv3_se15_i2c { /* QUPV3 SE4  */
 	status = "ok";
 
-	dw7800_vibrator: dw7800@59 {
+	dw7800_vibrator: haptics@59 {
 		compatible = "dongwoon,dw7800";
 		status = "ok";
 		reg = <0x59>;
-		dongwoon,vpwr-on = <0>;
+		dongwoon,timing = <0x20>;
+		dongwoon,ldo = <0x9>;
 	};
 };	
 
-&soc {
-	regulator-haptics-boost {
-		status = "disabled";
-		compatible = "regulator-fixed";
-		regulator-name = "vdd_hap_boost";
-		gpio = <&pm8150b_gpios 5 GPIO_ACTIVE_HIGH>;
-		pinctrl-names = "default";
-		pinctrl-0 = <&haptics_boost_default>;
-		startup-delay-us = <1000>;
-		enable-active-high;
-	};
+/* disable qcom haptic */
+&pm8150b_haptics {
+	status = "disabled";
 };
 
-/* disable qcom haptic */
-&spmi_bus {
-	qcom,pm8150b@3 {
-		haptics: qcom,haptics@c000 {
-			status = "disabled";
-			qcom,actuator-type = "erm";
-			qcom,vmax-mv = <3016>;
-			vdd-supply = <&vreg_hap_boost>;
-		};
-	};
+&vreg_hap_boost {
+	status = "disabled";
 };

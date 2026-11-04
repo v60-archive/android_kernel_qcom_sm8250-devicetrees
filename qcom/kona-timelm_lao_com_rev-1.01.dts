@@ -1,0 +1,5 @@
+// SPDX-License-Identifier: GPL-2.0-only
+
+#define TIMELM_FULL_DTB
+#include "kona-timelm.dtsi"
+#include "kona-timelm_lao_com_rev-1.01-overlay.dts"

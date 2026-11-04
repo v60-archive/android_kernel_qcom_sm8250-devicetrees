@@ -3,14 +3,9 @@
  * Copyright (c) 2018-2019, The Linux Foundation. All rights reserved.
  */
 
-#include "../kona-timelm_common/kona-timelm_common-nfc.dtsi"
-
 &qupv3_se1_i2c {
         status = "ok";
         qcom,clk-freq-out = <400000>;
-        nq@28 {
-                status = "disabled";
-        };
 
         cxd22xx-i2c@28 {
                 compatible = "sony,cxd22xx-i2c";

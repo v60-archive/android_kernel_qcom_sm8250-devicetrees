@@ -2,36 +2,36 @@
 /*
  * Copyright (c) 2018-2019, The Linux Foundation. All rights reserved.
  */
-#include "../../../qcom/kona-audio-overlay.dtsi"
+#include "kona-audio.dtsi"
+#include "kona-audio-overlay.dtsi"
 
-&bolero {
-	wcd938x-codec {
-		qcom,cdc-micbias1-mv = <2700>;
-		qcom,cdc-micbias2-mv = <2000>;
-		qcom,cdc-micbias3-mv = <2700>;
-		qcom,cdc-micbias4-mv = <2700>;
-	};
+&wcd938x_codec {
+	qcom,cdc-vdd-mic-bias-voltage = <3296000 3960000>;
+	qcom,cdc-micbias1-mv = <2700>;
+	qcom,cdc-micbias2-mv = <2000>;
+	qcom,cdc-micbias3-mv = <2700>;
+	qcom,cdc-micbias4-mv = <2700>;
 };
 
 &kona_snd {
 	qcom,audio-routing =
 		"AMIC1", "MIC BIAS1",
-		"MIC BIAS1", "Analog Mic1",
+		"AMIC1", "Analog Mic1",
 		"AMIC2", "MIC BIAS2",
-		"MIC BIAS2", "Analog Mic2",
+		"AMIC2", "Analog Mic2",
 		"AMIC3", "MIC BIAS3",
-		"MIC BIAS3", "Analog Mic3",
+		"AMIC3", "Analog Mic3",
 		"AMIC4", "MIC BIAS3",
-		"MIC BIAS3", "Analog Mic4",
+		"AMIC4", "Analog Mic4",
 		"AMIC5", "MIC BIAS4",
-		"MIC BIAS4", "Analog Mic5",
+		"AMIC5", "Analog Mic5",
 		"IN1_HPHL", "HPHL_OUT",
 		"IN2_HPHR", "HPHR_OUT",
 		"IN3_AUX", "AUX_OUT",
-		"TX SWR_ADC0", "ADC1_OUTPUT",
-		"TX SWR_ADC1", "ADC2_OUTPUT",
-		"TX SWR_ADC2", "ADC3_OUTPUT",
-		"TX SWR_ADC3", "ADC4_OUTPUT",
+		"TX SWR_ADC0", "WCD_TX_OUTPUT",
+		"TX SWR_ADC1", "WCD_TX_OUTPUT",
+		"TX SWR_ADC2", "WCD_TX_OUTPUT",
+		"TX SWR_ADC3", "WCD_TX_OUTPUT",
 		"WSA SRC0_INP", "SRC0",
 		"WSA_TX DEC0_INP", "TX DEC0 MUX",
 		"WSA_TX DEC1_INP", "TX DEC1 MUX",
@@ -42,12 +42,10 @@
 		"VA_AIF1 CAP", "VA_SWR_CLK",
 		"VA_AIF2 CAP", "VA_SWR_CLK",
 		"VA_AIF3 CAP", "VA_SWR_CLK",
-		"VA SWR_ADC0", "ADC1_OUTPUT",
-		"VA SWR_ADC1", "ADC2_OUTPUT",
-		"VA SWR_ADC2", "ADC3_OUTPUT",
-		"VA SWR_ADC3", "ADC4_OUTPUT";
-
-	fsa4480-i2c-handle = <&fsa4480>;
+		"VA SWR_ADC0", "WCD_TX_OUTPUT",
+		"VA SWR_ADC1", "WCD_TX_OUTPUT",
+		"VA SWR_ADC2", "WCD_TX_OUTPUT",
+		"VA SWR_ADC3", "WCD_TX_OUTPUT";
 
 	qcom,msm-mbhc-gnd-swh = <0>;
 	qcom,sen-mi2s-gpios = <&cdc_sen_mi2s_gpios>;
@@ -55,6 +53,18 @@
 	qcom,msm-mbhc-moist-cfg = <0>, <0>, <2>;
 
 	qcom,wsa-max-devs = <0>;
+	qcom,wcn-bt = <0>;
+	qcom,ext-disp-audio-rx = <0>;
+
+	asoc-codec = <&stub_codec>, <&bolero>, <&wcd938x_codec>, <&tfa98xx_spk1>, <&tfa98xx_spk2>, <&es9218_dac>;
+	asoc-codec-names = "msm-stub-codec.1", "bolero_codec", "wcd938x_codec",
+			   "tfa98xx-codec.0034", "tfa98xx-codec.0035", "es9218-codec.0048";
+
+	/delete-property/ qcom,wsa-devs;
+	/delete-property/ qcom,wsa-aux-dev-prefix;
+	/delete-property/ qcom,cdc-dmic01-gpios;
+	/delete-property/ qcom,cdc-dmic23-gpios;
+	/delete-property/ qcom,cdc-dmic45-gpios;
 };
 
 &wsa_macro {
@@ -74,5 +84,67 @@
 		wsa881x_0214: wsa881x@21170214 {
 			status = "disabled";
 		};
+	};
+};
+
+&dai_mi2s0_rx {
+	qcom,msm-mi2s-lines = <2>;
+	pinctrl-names = "default", "sleep";
+	pinctrl-0 = <&pri_mi2s_sck_active &pri_mi2s_ws_active &pri_mi2s_sd0_active &pri_mi2s_sd1_active>;
+	pinctrl-1 = <&pri_mi2s_sck_sleep &pri_mi2s_ws_sleep &pri_mi2s_sd0_sleep &pri_mi2s_sd1_sleep>;
+};
+
+&dai_mi2s0_tx {
+	qcom,msm-mi2s-lines = <1>;
+};
+
+&dai_mi2s2_rx {
+	qcom,msm-mi2s-lines = <2>;
+	pinctrl-names = "default", "sleep";
+	pinctrl-0 = <&tert_mi2s_sck_active &tert_mi2s_ws_active &tert_mi2s_sd1_active>;
+	pinctrl-1 = <&tert_mi2s_sck_sleep &tert_mi2s_ws_sleep &tert_mi2s_sd1_sleep>;
+};
+
+&dai_mi2s5_tx {
+	qcom,msm-mi2s-lines = <1>;
+};
+
+&lpi_tlmm {
+	/delete-node/ wsa_swr_clk_pin;
+	/delete-node/ wsa_swr_data_pin;
+	/delete-node/ dmic01_clk_active;
+	/delete-node/ dmic01_clk_sleep;
+	/delete-node/ dmic01_data_active;
+	/delete-node/ dmic01_data_sleep;
+	/delete-node/ dmic23_clk_active;
+	/delete-node/ dmic23_clk_sleep;
+	/delete-node/ dmic23_data_active;
+	/delete-node/ dmic23_data_sleep;
+	/delete-node/ dmic45_clk_active;
+	/delete-node/ dmic45_clk_sleep;
+	/delete-node/ dmic45_data_active;
+	/delete-node/ dmic45_data_sleep;
+};
+
+&q6core {
+	/delete-node/ cdc_dmic01_pinctrl;
+	/delete-node/ cdc_dmic23_pinctrl;
+	/delete-node/ cdc_dmic45_pinctrl;
+	/delete-node/ wsa_swr_clk_data_pinctrl;
+
+	cdc_sen_mi2s_gpios: cdc_sen_pinctrl {
+		compatible = "qcom,msm-cdc-pinctrl";
+		pinctrl-names = "aud_active", "aud_sleep";
+		pinctrl-0 = <&lpi_i2s2_sck_active &lpi_i2s2_ws_active &lpi_i2s2_sd0_active>;
+		pinctrl-1 = <&lpi_i2s2_sck_sleep &lpi_i2s2_ws_sleep &lpi_i2s2_sd0_sleep>;
+		qcom,lpi-gpios;
+	};
+};
+
+/ {
+	aliases {
+		swr0 = &swr0;	/* wsa_swr_master */
+		swr1 = &swr1;	/* rx_swr_master */
+		swr2 = &swr2;	/* tx_swr_master */
 	};
 };

@@ -11,22 +11,12 @@
  * GNU General Public License for more details.
  */
 
-&audio_apr {
-	sound-tavil {
-		lge,3rd-spk-amp = <1>;
-	};
+&dai_mi2s1_rx {
+	qcom,msm-mi2s-lines = <2>; /* SD1 used as output */
 };
 
-&soc {
-	qcom,msm-dai-mi2s {
-		compatible = "qcom,msm-dai-mi2s";
-		qcom,msm-dai-q6-mi2s-sec {
-                        compatible = "qcom,msm-dai-q6-mi2s";
-                        qcom,msm-dai-q6-mi2s-dev-id = <1>;
-                        qcom,msm-mi2s-rx-lines = <2>; /* SD1 used as output */
-                        qcom,msm-mi2s-tx-lines = <1>; /* SD0 used as input */
-		};
-	};
+&dai_mi2s1_tx {
+	qcom,msm-mi2s-lines = <1>; /* SD0 used as input */
 };
 
 &qupv3_se15_i2c{ /* QUPV3 SE4  */

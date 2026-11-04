@@ -3,31 +3,25 @@
  * Copyright (c) 2018-2019, The Linux Foundation. All rights reserved.
  */
 
-#include "../kona-timelm_common/kona-timelm_common-connectivity.dtsi"
-
 &qupv3_se6_4uart {
     status = "ok";
 };
 
-&vendor {
+&soc {
     bluetooth: bt_qca6390 {
-        compatible = "qca,qca6390";
+        compatible = "qcom,qca6390";
         pinctrl-names = "default";
         pinctrl-0 = <&bt_en_sleep>;
-        qca,bt-reset-gpio = <&tlmm 21 0>; /* BT_EN */
-        qca,bt-vdd-aon-supply = <&pm8150_s6>;
-        qca,bt-vdd-dig-supply = <&pm8150_s6>;
-        qca,bt-vdd-rfa1-supply = <&pm8150_s5>;
-        qca,bt-vdd-rfa2-supply = <&pm8150a_s8>;
+        qcom,bt-reset-gpio = <&tlmm 21 0>; /* BT_EN */
+        mboxes = <&qmp_aop 0>;
+        qcom,bt-vdd-aon-supply = <&S6A>;
+        qcom,bt-vdd-dig-supply = <&S6A>;
+        qcom,bt-vdd-rfa1-supply = <&S5A>;
+        qcom,bt-vdd-rfa2-supply = <&S8C>;
 
-        qca,bt-vdd-aon-voltage-level = <950000 950000>;
-        qca,bt-vdd-dig-voltage-level = <950000 950000>;
-        qca,bt-vdd-rfa1-voltage-level = <1900000 1900000>;
-        qca,bt-vdd-rfa2-voltage-level = <1350000 1350000>;
+        qcom,bt-vdd-aon-config = <950000 950000 0 0>;
+        qcom,bt-vdd-dig-config = <950000 952000 0 0>;
+        qcom,bt-vdd-rfa1-config = <1900000 1900000 0 0>;
+        qcom,bt-vdd-rfa2-config = <1350000 1350000 0 0>;
     };
 };
-
-&wil6210 {
-    status = "ok";
-};
-

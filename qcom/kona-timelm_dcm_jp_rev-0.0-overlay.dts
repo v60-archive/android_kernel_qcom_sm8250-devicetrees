@@ -3,24 +3,20 @@
  * Copyright (c) 2018-2019, The Linux Foundation. All rights reserved.
  */
 
+#ifndef TIMELM_FULL_DTB
 /dts-v1/;
 /plugin/;
+#endif
 
 #include "kona-timelm_dcm_jp.dtsi"
-#include "../kona-camera/kona-timelm-camera_rev0.dtsi"
-#include "kona-timelm_dcm_jp-sound.dtsi"
+#include "kona-timelm-camera_rev0.dtsi"
 
 / {
     model = "LG Electronics, Timelm_dcm_jp, rev_0.0";
-    compatible = "qcom,kona-mtp", "qcom,kona", "qcom,mtp";
+    compatible = "qcom,kona", "lg,timelm";
     qcom,board-id = <0x03000008 0>;
-};
-
-&lge_usb_debugger {
-    lge,always-console-enable;
 };
 
 &mdm0 {
     status = "disabled";
 };
-
