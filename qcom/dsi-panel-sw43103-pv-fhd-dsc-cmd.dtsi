@@ -223,6 +223,19 @@
 		lge,mdss-dsi-ace-command-state = "dsi_hs_mode";
 
 		/* tc Perf */
+		qcom,mdss-dsi-lp1-command = [
+			05 01 00 00 00 00 01 12
+		];
+		qcom,mdss-dsi-lp1-command-state = "dsi_lp_mode";
+		qcom,mdss-dsi-lp2-command = [
+			05 01 00 00 00 00 01 12
+		];
+		qcom,mdss-dsi-lp2-command-state = "dsi_lp_mode";
+		qcom,mdss-dsi-nolp-command = [
+			05 01 00 00 00 00 01 13
+		];
+		qcom,mdss-dsi-nolp-command-state = "dsi_lp_mode";
+
 		qcom,mdss-dsi-display-timings {
 			timing@0{
 				qcom,mdss-dsi-panel-phy-timings = [00 11 04 04 1E 1E 04 04 02 02 04 00 10 14];
