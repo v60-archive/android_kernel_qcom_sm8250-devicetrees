@@ -314,7 +314,8 @@
 		      <&smb1390_charger PSY_IIO_PARALLEL_OUTPUT_MODE>,
 		      <&smb1390_charger PSY_IIO_CP_ENABLE>,
 		      <&smb1390_charger PSY_IIO_CP_ILIM>,
-		      <&smb1390_charger PSY_IIO_CP_DIE_TEMP>;
+		      <&smb1390_charger PSY_IIO_CP_DIE_TEMP>,
+		      <&pm8150b_vadc ADC5_MID_CHG_DIV6>;
 	io-channel-names = "usb_in_voltage",
 			   "usb_in_current",
 			   "sbux_res",
@@ -338,7 +339,8 @@
 			   "cp_parallel_output_mode",
 			   "cp_enable",
 			   "cp_ilim",
-			   "cp_die_temp";
+			   "cp_die_temp",
+			   "mid_voltage";
     qcom,battery-data = <&lge_batterydata>;
     qcom,step-charging-enable;
     /* qcom,sw-jeita-enable; */
