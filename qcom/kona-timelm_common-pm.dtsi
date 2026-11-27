@@ -5,6 +5,8 @@
 
 #include <dt-bindings/regulator/qcom,rpmh-regulator-levels.h>
 #include <dt-bindings/power/lge_power.h>
+#include <dt-bindings/iio/qcom,spmi-vadc.h>
+#include <dt-bindings/iio/qti_power_supply_iio.h>
 
 #include "../../../qcom/kona-pmic-overlay.dtsi"
 #include "../../../qcom/kona-thermal-overlay.dtsi"
@@ -1071,7 +1073,7 @@
 &qupv3_se15_i2c {
     #address-cells = <1>;
     #size-cells = <0>;
-#include "../../../qcom/smb1390.dtsi"
+#include "smb1390.dtsi"
 };
 
 &smb1390 {
@@ -1082,13 +1084,25 @@
 
 &smb1390_charger {
     status = "ok";
-    io-channel-names = "cp_die_temp";
-    io-channels = <&pm8150b_vadc ADC_AMUX_THM2>;
+	io-channels = <&pm8150b_vadc ADC5_AMUX_THM2>,
+		      <&pm8150b_charger PSY_IIO_AICL_DONE>,
+		      <&pm8150b_charger PSY_IIO_ADAPTER_CC_MODE>,
+		      <&pm8150b_charger PSY_IIO_PD_CURRENT_MAX>,
+		      <&pm8150b_charger PSY_IIO_USB_INPUT_CURRENT_SETTLED>,
+		      <&pm8150b_charger PSY_IIO_SMB_EN_MODE>,
+		      <&pm8150b_charger PSY_IIO_SMB_EN_REASON>;
+	io-channel-names = "cp_die_temp",
+			   "aicl_done",
+			   "adapter_cc_mode",
+			   "pd_current_max",
+			   "input_current_settled",
+			   "smb_en_mode",
+			   "smb_en_reason";
     qcom,min-ilim-ua = <600000>;
     qcom,max-temp-alarm-degc = <105>;
     qcom,max-cutoff-soc = <85>;
-    qcom,parallel-input-mode = <SMB1390_PL_INPUT_USBIN_USBIN>;
-    qcom,parallel-output-mode = <SMB1390_PL_OUTPUT_VBAT>;
+    qcom,parallel-input-mode = <1>;	/* USBIN_USBIN */
+    qcom,parallel-output-mode = <2>;	/* VBAT */
 };
 
 &pm8150b_qnovo {
