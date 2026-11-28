@@ -148,7 +148,6 @@
     skin-therm-usr {
         polling-delay-passive = <0>;
         polling-delay = <0>;
-        thermal-governor = "user_space";
         thermal-sensors = <&pm8150_adc_tm 0>;
         trips {
             active-config0 {
@@ -162,7 +161,6 @@
     quiet-therm-usr {
         polling-delay-passive = <0>;
         polling-delay = <0>;
-        thermal-governor = "user_space";
         thermal-sensors = <&pm8150_adc_tm 1>;
         trips {
             active-config0 {
@@ -176,7 +174,6 @@
     vts-virt-therm {
         polling-delay-passive = <0>;
         polling-delay = <2000>;
-        thermal-governor = "user_space";
         thermal-sensors = <&vts_sensor 0>;
         trips {
             thermal-engine-config {
@@ -196,7 +193,6 @@
     qtm-n-therm-usr {
         polling-delay-passive = <0>;
         polling-delay = <0>;
-        thermal-governor = "user_space";
         thermal-sensors = <&pm8150b_adc_tm 0>;
         trips {
             active-config0 {
@@ -210,7 +206,6 @@
     qtm-e-therm-usr {
         polling-delay-passive = <0>;
         polling-delay = <0>;
-        thermal-governor = "user_space";
         thermal-sensors = <&pm8150b_adc_tm 1>;
         trips {
             active-config0 {
@@ -224,7 +219,6 @@
     qtm-w-therm-usr {
         polling-delay-passive = <0>;
         polling-delay = <0>;
-        thermal-governor = "user_space";
         thermal-sensors = <&pm8150l_adc_tm 0>;
         trips {
             active-config0 {
