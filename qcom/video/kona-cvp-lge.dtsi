@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #include <dt-bindings/interrupt-controller/arm-gic.h>
 #include <dt-bindings/msm/msm-bus-ids.h>
+#include <dt-bindings/interconnect/qcom,kona.h>
 #include <dt-bindings/clock/qcom,gcc-sm8250.h>
 #include <dt-bindings/clock/qcom,videocc-sm8250.h>
 
@@ -12,6 +13,9 @@
 		interrupts = <GIC_SPI 234 IRQ_TYPE_LEVEL_HIGH>;
 
 		/* LLCC Cache */
+		interconnects = <&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_VENUS_CFG>,
+				<&mmss_noc MASTER_VIDEO_PROC &mc_virt SLAVE_EBI1>;
+		interconnect-names = "cvp-cnoc", "cvp-ddr";
 		cache-slice-names = "cvp";
 
 		/* Supply */

@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #include <dt-bindings/interrupt-controller/arm-gic.h>
 #include <dt-bindings/msm/msm-bus-ids.h>
+#include <dt-bindings/interconnect/qcom,kona.h>
 #include <dt-bindings/clock/qcom,videocc-sm8250.h>
 
 &soc {
@@ -12,6 +13,10 @@
 		interrupts = <GIC_SPI 174 IRQ_TYPE_LEVEL_HIGH>;
 
 		/* IOMMU Config */
+		interconnects = <&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_VENUS_CFG>,
+				<&mc_virt MASTER_LLCC &mc_virt SLAVE_EBI1>,
+				<&mmss_noc MASTER_VIDEO_P0 &gem_noc SLAVE_LLCC>;
+		interconnect-names = "cnoc", "venus-ddr", "venus-llcc";
 		#address-cells = <1>;
 		#size-cells = <1>;
 
@@ -73,6 +78,7 @@
 		non_secure_cb {
 			compatible = "qcom,msm-vidc,context-bank";
 			label = "venus_ns";
+			qcom,iova-best-fit;
 			iommus = <&apps_smmu 0x2100 0x0400>;
 			qcom,iommu-dma-addr-pool = <0x25800000 0xba800000>;
 			qcom,iommu-faults = "non-fatal";
