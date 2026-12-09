@@ -49,3 +49,23 @@
 &mdm0 {
 	qcom,esoc-recovery-enable;
 };
+
+&spss_pas {
+	status = "disabled";
+};
+
+&ufs_ice {
+	status = "disabled";
+};
+
+&tpdm_gpu {
+	status = "disabled";
+};
+
+&funnel_gpu {
+	status = "disabled";
+};
+
+&vreg_tof {
+	status = "disabled";
+};
