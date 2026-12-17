@@ -825,5 +825,8 @@ dtb-$(CONFIG_ARCH_KONA) += kona-v2.1.dtb
 
 always-y        := $(dtb-y)
 subdir-y        := $(dts-dirs)
-subdir-y        += audio bt camera data display dsp eSE eva fingerprint graphics mm mmrm mm-sys nfc synx video wlan
+subdir-y        += audio bt camera data display dsp eSE eva fingerprint graphics mm mmrm mm-sys nfc video wlan
+ifneq ($(CONFIG_ARCH_KONA), y)
+subdir-y        += synx
+endif
 clean-files     := *.dtb *.dtbo
