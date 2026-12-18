@@ -2,6 +2,7 @@
 /dts-v1/;
 
 #include "kona-v2.1.dtsi"
+#include "graphics/gpu/kona-v2.1-gpu.dtsi"
 
 / {
 	model = "Qualcomm Technologies, Inc. kona v2.1 SoC";
