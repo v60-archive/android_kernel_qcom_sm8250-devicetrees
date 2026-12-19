@@ -10,7 +10,7 @@
 		      <0xae94200 0x100>;
 		reg-names = "pll_base", "phy_base", "gdsc_base",
 				"dynamic_pll_base";
-		clocks = <&clock_dispcc DISP_CC_MDSS_AHB_CLK>;
+		clocks = <&dispcc DISP_CC_MDSS_AHB_CLK>;
 		clock-names = "iface_clk";
 		clock-rate = <0>;
 		memory-region = <&dfps_data_memory>;
@@ -41,7 +41,7 @@
 		      <0xae96200 0x100>;
 		reg-names = "pll_base", "phy_base", "gdsc_base",
 				"dynamic_pll_base";
-		clocks = <&clock_dispcc DISP_CC_MDSS_AHB_CLK>;
+		clocks = <&dispcc DISP_CC_MDSS_AHB_CLK>;
 		clock-names = "iface_clk";
 		clock-rate = <0>;
 		qcom,dsi-pll-ssc-en;
@@ -62,6 +62,7 @@
 
 	mdss_dp_pll: qcom,mdss_dp_pll@c011000 {
 		compatible = "qcom,mdss_dp_pll_7nm";
+		status = "disabled";
 		label = "MDSS DP PLL";
 		cell-index = <0>;
 		#clock-cells = <1>;
@@ -80,10 +81,10 @@
 			"ln_tx1_base", "ln_tx1_tran_base", "ln_tx1_vmode_base",
 			"gdsc_base";
 
-		clocks = <&clock_dispcc DISP_CC_MDSS_AHB_CLK>,
-			<&clock_rpmh RPMH_CXO_CLK>,
-			<&clock_gcc GCC_DISP_AHB_CLK>,
-			<&clock_gcc GCC_USB3_PRIM_PHY_PIPE_CLK>;
+		clocks = <&dispcc DISP_CC_MDSS_AHB_CLK>,
+			<&rpmhcc RPMH_CXO_CLK>,
+			<&gcc GCC_DISP_AHB_CLK>,
+			<&gcc GCC_USB3_PRIM_PHY_PIPE_CLK>;
 		clock-names = "iface_clk", "ref_clk_src",
 			"gcc_iface", "pipe_clk";
 		clock-rate = <0>;
