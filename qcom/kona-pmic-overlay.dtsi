@@ -19,13 +19,11 @@
 		reg = <0x8 SPMI_USID>;
 		#address-cells = <2>;
 		#size-cells = <0>;
-		status = "disabled";
 
 		qcom,power-on@800 {
 			compatible = "qcom,qpnp-power-on";
 			reg = <0x800 0x100>;
 			qcom,modem-reset;
-			status = "disabled";
 		};
 	};
 
@@ -34,7 +32,6 @@
 		reg = <0x9 SPMI_USID>;
 		#address-cells = <2>;
 		#size-cells = <0>;
-		status = "disabled";
 	};
 };
 
