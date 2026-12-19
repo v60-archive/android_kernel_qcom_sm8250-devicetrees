@@ -5,6 +5,7 @@
 #include "graphics/gpu/kona-v2.1-gpu.dtsi"
 #include "display/display/kona-sde.dtsi"
 #include "display/display/kona-sde-pll.dtsi"
+#include "wlan/kona-cnss.dtsi"
 
 / {
 	model = "Qualcomm Technologies, Inc. kona v2.1 SoC";

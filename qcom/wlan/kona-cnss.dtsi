@@ -1,0 +1,6 @@
+#include "kona-iot-vc-cnss.dtsi"
+
+&wlan {
+	vdd-wlan-dig-supply = <&S6A>;
+	/delete-property/ qcom,same-dt-multi-dev;
+};
