@@ -184,3 +184,15 @@
 		reg = <0x43>;
 	};
 };
+
+&adsp_loader {
+	qcom,rproc-handle = <&adsp_pas>;
+};
+
+&soc {
+	adsp_notify: qcom,msm-adsp-notify {
+		status = "ok";
+		compatible = "qcom,adsp-notify";
+		qcom,rproc-handle = <&adsp_pas>;
+	};
+};
