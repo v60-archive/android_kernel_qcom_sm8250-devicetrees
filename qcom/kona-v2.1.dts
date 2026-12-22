@@ -6,9 +6,23 @@
 #include "display/display/kona-sde.dtsi"
 #include "display/display/kona-sde-pll.dtsi"
 #include "wlan/kona-cnss.dtsi"
+#include "kona-audio.dtsi"
+#include "kona-audio-overlay.dtsi"
 
 / {
 	model = "Qualcomm Technologies, Inc. kona v2.1 SoC";
 	compatible = "qcom,kona";
 	qcom,board-id = <0 0>;
+
+	aliases {
+		swr0 = &swr0;
+		swr1 = &swr1;
+		swr2 = &swr2;
+	};
+};
+
+&kona_snd {
+	qcom,ext-disp-audio-rx = <0>;
+	asoc-codec = <&stub_codec>, <&bolero>;
+	asoc-codec-names = "msm-stub-codec.1", "bolero_codec";
 };
