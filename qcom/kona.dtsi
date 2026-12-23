@@ -650,6 +650,12 @@
 		size = <0x0 0x20000>;
 	};
 
+	kinfo_mem: debug_kinfo_region {
+		alloc-ranges = <0x0 0x00000000 0xffffffff 0xffffffff>;
+		size = <0x0 0x1000>;
+		no-map;
+	};
+
 	vendor: vendor {
 		#address-cells = <1>;
 		#size-cells = <1>;
@@ -2261,6 +2267,11 @@
 	mini_dump_mode {
 		compatible = "qcom,minidump";
 		status = "ok";
+	};
+
+	google,debug-kinfo {
+		compatible = "google,debug-kinfo";
+		memory-region = <&kinfo_mem>;
 	};
 
 	ssc_sensors: qcom,msm-ssc-sensors {
